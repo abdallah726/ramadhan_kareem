@@ -1,0 +1,20 @@
+{
+  "name": "Ramadan Stories",
+  "short_name": "Ramadan",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#c1a35f",
+  "icons": [
+    {
+      "src": "assets/ramadan_icon.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "assets/ramadan_icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

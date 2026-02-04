@@ -1,0 +1,908 @@
+:root {
+    --primary-color: #d4af37;
+    /* Gold */
+    --secondary-color: #1a2a3a;
+    /* Deep Blue */
+    --accent-color: #c0392b;
+    /* Deep Red/Brown for warm accents */
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --font-heading: 'Reem Kufi', sans-serif;
+    --font-body: 'Amiri', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    /* Deep Night Sky Gradient */
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Detailed Background Pattern */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Header & Nav */
+.main-header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 2rem;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    transition: color 0.3s;
+    font-family: var(--font-heading);
+}
+
+.nav-links li a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    color: var(--primary-color);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+.verse-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 800px;
+    margin: 2rem 0;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.verse-text {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    line-height: 2;
+}
+
+.verse-ref {
+    color: var(--primary-color);
+    font-size: 1rem;
+    display: block;
+    text-align: left;
+}
+
+/* Countdown */
+.countdown-container {
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+}
+
+.countdown {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+    direction: ltr;
+    /* Ensure numbers order is correct visually if mixed */
+}
+
+.time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-unit span {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: 'Reem Kufi', sans-serif;
+    line-height: 1;
+}
+
+.time-unit label {
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.next-prayer-info {
+    font-size: 1.1rem;
+    color: #ffd700;
+}
+
+/* Location Selector */
+.location-selector {
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.location-selector label {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.location-selector select {
+    background: rgba(26, 42, 58, 0.8);
+    color: var(--text-color);
+    border: 1px solid var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.location-selector select:hover {
+    background: rgba(26, 42, 58, 1);
+}
+
+.notify-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    margin: 0.5rem 0 1.5rem;
+    /* spacing around it */
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.notify-btn:hover {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.notify-btn.hidden {
+    display: none;
+}
+
+/* Stories Section */
+.stories-grid-30 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    /* Responsive grid */
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.story-card-mini {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.story-card-mini.story-read {
+    border-color: var(--primary-color);
+    background: rgba(46, 204, 113, 0.1);
+    /* Subtle green tint */
+}
+
+.story-card-mini:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+.story-card-day {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--primary-color);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.story-check-overlay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    /* Opposite to Day badge */
+    z-index: 3;
+}
+
+.story-check-btn {
+    font-size: 1.2rem;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: all 0.2s;
+}
+
+.story-check-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.story-check-btn.checked {
+    background: rgba(46, 204, 113, 0.8);
+    color: #fff;
+}
+
+.story-card-img {
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.story-card-body {
+    padding: 1rem;
+    flex-grow: 1;
+}
+
+.story-card-body h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.story-card-body h5 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: normal;
+}
+
+.story-card-body p {
+    font-size: 0.85rem;
+    color: #ccc;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Modal Lesson Box */
+.lesson-box {
+    margin-top: 1.5rem;
+    background: rgba(255, 215, 0, 0.1) !important;
+    border: 1px solid var(--primary-color);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.lesson-box h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.modal-hero-img {
+    height: 300px;
+    /* Taller in modal */
+}
+
+.story-card {
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.story-card:hover {
+    transform: translateY(-5px);
+}
+
+.story-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.story-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.story-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+}
+
+.story-content p {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    color: #e0e0e0;
+}
+
+.read-story-btn {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.read-story-btn:hover {
+    background: var(--primary-color);
+    color: #000;
+}
+
+/* Modal Adjustments */
+.story-modal-content {
+    width: 90%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    /* Ensure modal doesn't exceed screen height */
+}
+
+.story-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+}
+
+.modal-hero-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    display: block;
+    /* Ensure image behaves block-like */
+    flex-shrink: 0;
+    /* Prevent image from shrinking */
+}
+
+.story-text {
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* Special Banner */
+.special-banner {
+    background: linear-gradient(45deg, rgba(212, 175, 55, 0.2), rgba(255, 215, 0, 0.3));
+    border: 2px solid var(--primary-color);
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2rem auto;
+    max-width: 900px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    animation: pulse-gold 3s infinite;
+}
+
+.special-banner.hidden {
+    display: none;
+}
+
+.special-banner h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: #ffd700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.special-banner p {
+    font-size: 1.5rem;
+    color: #fff;
+    font-family: 'Amiri', serif;
+}
+
+@keyframes pulse-gold {
+    0% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+}
+
+/* Prayer Times Table */
+.prayer-times-wrapper {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prayer-times-wrapper h4 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+}
+
+.prayer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.prayer-table th,
+.prayer-table td {
+    padding: 0.75rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prayer-table th {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+}
+
+.prayer-table td {
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 1.1rem;
+}
+
+/* Quran Schedule & Reader */
+.section-subtitle {
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+}
+
+.quran-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.juz-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    min-height: 160px;
+}
+
+.juz-box:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.juz-header {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.juz-number {
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'Reem Kufi', sans-serif;
+    color: var(--primary-color);
+}
+
+.hizb-tracker {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    gap: 0.5rem;
+}
+
+.hizb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.check-container {
+    cursor: pointer;
+    font-size: 1.4rem;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+    margin-top: 0.2rem;
+}
+
+.check-container.completed {
+    opacity: 1;
+    color: #4ade80;
+    /* Green for checked */
+}
+
+.read-btn {
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.read-btn:hover {
+    background: var(--primary-color);
+    color: #000;
+}
+
+
+/* Modal */
+.quran-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.quran-modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 800px;
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: #1a2a3a;
+    /* Solid dark background for text readability */
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.close-btn {
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+.quran-text-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    line-height: 2.2;
+    text-align: center;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) #1a2a3a;
+}
+
+.surah-name {
+    color: var(--primary-color);
+    margin: 2rem 0 1rem;
+    display: block;
+    font-family: 'Reem Kufi', sans-serif;
+    font-size: 1.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.basmala {
+    display: block;
+    margin: 1rem 0;
+    font-size: 1.5rem;
+    opacity: 0.8;
+}
+
+.ayah-number {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin: 0 5px;
+}
+
+/* Glass Card Utility */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Sections */
+.section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+    position: relative;
+}
+
+/* Azkar */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--text-color);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: var(--primary-color);
+    color: #000;
+}
+
+.azkar-grid {
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.azkar-grid.active-content {
+    display: grid;
+}
+
+.zekr-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.zekr-text {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.zekr-count {
+    display: inline-block;
+    background: var(--primary-color);
+    color: #000;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* Duas & Tips */
+.cards-container,
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.card,
+.tip-item {
+    padding: 2rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    /* Fallback */
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.fade-in-delay {
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.5s forwards;
+}
+
+.fade-in-delay-2 {
+    opacity: 0;
+    animation: fadeIn 1s ease-out 1s forwards;
+}
+
+.fade-in-delay-3 {
+    opacity: 0;
+    animation: fadeIn 1s ease-out 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 3rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer .small {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    /* Could add hamburger menu for mobile if needed, simpler to just hide or stack */
+    .time-unit span {
+        font-size: 2rem;
+    }
+
+    .verse-text {
+        font-size: 1.3rem;
+    }
+
+    .prayer-table th,
+    .prayer-table td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .prayer-times-wrapper {
+        overflow-x: auto;
+    }
+
+    .quran-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 1rem;
+    }
+
+    .modal-content {
+        width: 95%;
+        height: 90vh;
+    }
+
+    .quran-text-container {
+        font-size: 1.5rem;
+    }
+}
